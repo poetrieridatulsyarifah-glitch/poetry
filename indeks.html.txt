@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aplikasi Segitiga Pink</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            background: #fce7f3;
+            text-align: center;
+            padding: 40px;
+        }
+
+        .card {
+            background: white;
+            width: 380px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 5px 20px #f9a8d4;
+        }
+
+        h1 {
+            color: #db2777;
+        }
+
+        input {
+            display: block;
+            width: 80%;
+            margin: 10px auto;
+            padding: 12px;
+            border: 2px solid #f9a8d4;
+            border-radius: 10px;
+        }
+
+        button {
+            padding: 12px 30px;
+            background: #db2777;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+        }
+
+        button:hover {
+            background: #be185d;
+        }
+
+        #hasil {
+            margin-top: 25px;
+            color: #be185d;
+            font-size: 19px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1>🩷 Deteksi Segitiga</h1>
+
+    <p>Masukkan panjang sisi:</p>
+
+    <input id="x" type="number" placeholder="Sisi pertama">
+    <input id="y" type="number" placeholder="Sisi kedua">
+    <input id="z" type="number" placeholder="Sisi ketiga">
+
+    <button onclick="cek()">🔍 Cek Jenis</button>
+
+    <div id="hasil"></div>
+
+</div>
+
+<script>
+
+function cek() {
+
+    const x = Number(document.getElementById("x").value);
+    const y = Number(document.getElementById("y").value);
+    const z = Number(document.getElementById("z").value);
+
+    const hasil = document.getElementById("hasil");
+
+    if (x <= 0 || y <= 0 || z <= 0) {
+        hasil.innerHTML = "⚠️ Masukkan semua sisi dengan benar!";
+        return;
+    }
+
+    if (x + y <= z || x + z <= y || y + z <= x) {
+        hasil.innerHTML = "❌ Ketiga sisi bukan segitiga.";
+        return;
+    }
+
+    if (
+        x ** 2 + y ** 2 === z ** 2 ||
+        x ** 2 + z ** 2 === y ** 2 ||
+        y ** 2 + z ** 2 === x ** 2
+    ) {
+
+        hasil.innerHTML = "📐 Segitiga Siku-Siku";
+
+    } else if (
+        x === y ||
+        x === z ||
+        y === z
+    ) {
+
+        hasil.innerHTML = "🔺 Segitiga Sama Kaki";
+
+    } else {
+
+        hasil.innerHTML = "🔻 Segitiga Sembarang";
+    }
+}
+
+</script>
+
+</body>
+</html>
